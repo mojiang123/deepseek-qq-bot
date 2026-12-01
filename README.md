@@ -33,16 +33,43 @@ QQBot-源码\
 - `node_modules`、`config.json`、各类 `.bak` / `.log` / `.pid`
 - 所有 QQ 号、群号、API Key、WebUI 密码，已替换成占位符：`10001` / `10002`、`30001`–`30004`、`<YOUR_VOLC_APPID>`、`<YOUR_VOLC_ACCESS_TOKEN>`、`sk-REPLACE_WITH_YOUR_DEEPSEEK_KEY` 等
 
+## 环境要求
+
+- **Windows 10 / 11**。`launcher\` 里的启停脚本是 `.cmd` + `.ps1`，换系统要自己接。
+- **Node.js 24**。代码用了 `node:sqlite`，版本低了会直接报 `Cannot find module 'node:sqlite'`。
+- **ffmpeg**。语音条要转成 16k 宽带 amr 才能发出去，代码会自动去找 winget 装的 ffmpeg；没装就补一个：`winget install Gyan.FFmpeg`。
+- **一个 OneBot v11 协议端**。原作者用的 SnowLuma（第三方，不是官方登录方式，封号风险先看 `docs\免责声明.md`）。事件上报地址 `http://127.0.0.1:8080/onebot`，HTTP API 端口 `3000`，这两个端口要和配置里对上。
+
 ## 跑起来
 
-1. 装 Node 24（项目里用到 `node:sqlite`）
-2. 在 `bot\` 下 `npm install`
-3. 复制 `bot\config.example.json` 为 `bot\config.json`，填自己的 key
-4. 准备一个 OneBot v11 协议端（原作者用的是 SnowLuma），把事件上报到 `http://127.0.0.1:8080/onebot`，HTTP API 端口默认 `3000`
+1. 装 Node 24（见上）
+2. 在 `bot\` 下执行 `npm install`（只有 `silk-wasm` 一个依赖）
+3. 复制 `bot\config.example.json` 为 `bot\config.json`，填自己的 key（最少填 `deepseek.apiKey`）
+4. 起协议端，确认它能往 `http://127.0.0.1:8080/onebot` 推事件、能接 `3000` 端口的 API
 5. 在 `bot\` 目录执行 `node src/bot.js`
 
-必需：DeepSeek API Key。
-可选：火山语音 AppID / Access Token（语音合成、语音识别、唱歌）、方舟 Key（画图）、搜索接口 Key。
+起来后看 `bot\logs\run.log`，正常会打印已连接；`run.err.log` 是 0 字节就说明没崩。
+
+key 从哪来：
+
+- **必需**：DeepSeek API Key（platform.deepseek.com → API Keys），填到 `deepseek.apiKey`
+- **可选**：火山语音 AppID / Access Token（console.volcengine.com/speech，管语音合成、语音识别、唱歌）、方舟 Key（画图）、搜索接口 Key。不填只是这些功能不响应，不影响聊天。
+
+## 懒得敲命令
+
+`launcher\` 里是现成的：
+
+- `启动QQ机器人.cmd` / `关停QQ机器人.cmd`：一键起停
+- `看记忆.cmd` / `看思考.cmd`：直接打开记忆和思考的目录
+- `guard.cjs`：掉线守护，进程没了自动拉起
+
+## 常见毛病
+
+- 启动报 `ECONNREFUSED`：协议端没开，或者上报地址 / 端口跟配置对不上
+- 发消息 401：`onebotAccessToken` 和协议端设置不一致，两边都空或两边同值才行
+- 语音发不出去：日志里有 ffmpeg 报错，就是没装 ffmpeg 或找不到路径
+- 唱歌返回 403 `45000030`：火山「豆包音频生成模型」没开通正式版
+- 群里只回 @、点歌不唱：设计如此，群里必须被 @ 才出声，开关见 `docs\配置说明.md`
 
 ## 功能一览
 
