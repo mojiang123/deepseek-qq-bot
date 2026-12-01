@@ -1,0 +1,15 @@
+{
+  "name": "qq-deepseek-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "DeepSeek x QQ 机器人（OneBot v11）",
+  "author": "豆包工作",
+  "contributors": ["纪宇念（项目发起人）"],
+  "scripts": {
+    "start": "node src/bot.js"
+  },
+  "dependencies": {
+    "silk-wasm": "^3.7.1"
+  }
+}

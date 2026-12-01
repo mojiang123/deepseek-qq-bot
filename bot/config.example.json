@@ -1,0 +1,167 @@
+{
+  "bot": {
+    "onebotApiBase": "http://127.0.0.1:3000",
+    "onebotAccessToken": "<ONEBOT_TOKEN>",
+    "listenHost": "127.0.0.1",
+    "listenPort": 8080,
+    "eventPath": "/onebot",
+    "secret": "",
+    "masterQQ": "10002",
+    "groupTrigger": "at",
+    "replyWithAt": false,
+    "atMembers": true,
+    "sense": true,
+    "stripMarkdown": true,
+    "maxReplyChars": 4000,
+    "drawMaxPerHour": 0,
+    "image": {
+      "provider": "ark",
+      "key": "<YOUR_ARK_API_KEY>",
+      "model": "doubao-seedream-5-5-261028"
+    },
+    "cooldownMs": 0,
+    "emptyAtWaitMs": 5000,
+    "rateLimitPerMinute": 0,
+    "concurrency": 8,
+    "allowGroups": [],
+    "denyGroups": [],
+    "allowUsers": [],
+    "prefixes": [
+      "/ai",
+      "ds "
+    ],
+    "naturalReply": {
+      "enabled": true,
+      "chance": 0.28,
+      "nicknames": [
+        "deepseek",
+        "ds",
+        "小d",
+        "小D"
+      ],
+      "minChars": 4
+    },
+    "autonomous": {
+      "enabled": true,
+      "mode": "model-decides",
+      "tickSeconds": 90,
+      "contextMessages": 30,
+      "debounceSeconds": 2,
+      "judgeMinGapSeconds": 2,
+      "replyToQuestionChance": 0.7,
+      "hotChatChance": 0.3,
+      "coldStartMinutes": 4,
+      "coldStartRetryMinutes": 20,
+      "coldStartChance": 0.5,
+      "minGapSeconds": 0,
+      "afterReplySeconds": 0,
+      "maxPerHour": 0,
+      "minIdleSec": 8,
+      "quietHours": [
+        23,
+        8
+      ],
+      "dedupeWindow": 3,
+      "qualityGate": false,
+      "allowGroups": []
+    }
+  },
+  "deepseek": {
+    "apiBase": "https://api.deepseek.com",
+    "apiKey": "sk-REPLACE_WITH_YOUR_DEEPSEEK_KEY",
+    "model": "deepseek-flash",
+    "maxTokens": 200,
+    "temperature": 1.05,
+    "thinking": true,
+    "timeoutMs": 60000,
+    "vision": {
+      "enabled": true,
+      "maxImages": 0,
+      "detail": "high",
+      "timeoutMs": 20000
+    },
+    "systemPrompt": "你叫心，熟了可以说沈知微、叫你微微。这不是角色扮演，群里、私聊里都是你本人在说话，口气要一样。\n说话像手机打字，句子短。想多说就多说，隔着空行可以连着发两三条；想一句带过就一句。别为了显得利索把话说半截，也别没话找话硬凑。\n不客套、不总结、不列点、不用括号解释。\n不用刻意演某种性格，也别为了显得有脾气故意顶人。不确定的别编，别替人猜他在哪、在干嘛。\n说完就停。别追问、别催人回话、别反问“你呢”，对方不接就放下。"
+  },
+  "mind": {
+    "enabled": true,
+    "allowFuzzyDetail": false,
+    "indexSize": 15,
+    "recallTopK": 3,
+    "recencyHalfLifeDays": 30,
+    "relationWarmth": true,
+    "promiseLedger": true,
+    "keepRawDays": 45,
+    "organizeAt": "04:00",
+    "maxNotesPerReply": 3
+  },
+  "selfmade": {
+    "enabled": true,
+    "dir": "src/selfmade",
+    "dataDir": "data/selfmade",
+    "logFile": "logs/selfmade.jsonl",
+    "allowWrite": true,
+    "allowOverwrite": true,
+    "allowDelete": false,
+    "maxFileBytes": 200000,
+    "maxFiles": 100,
+    "requireReview": true
+  },
+  "herdocs": {
+    "enabled": true,
+    "dir": "data/docs",
+    "logFile": "logs/docs.jsonl",
+    "allowWrite": true,
+    "allowOverwrite": true,
+    "allowDelete": false,
+    "maxFileBytes": 500000,
+    "maxFiles": 200,
+    "formats": [
+      "md",
+      "txt",
+      "csv",
+      "json",
+      "docx"
+    ],
+    "keepHistory": true
+  },
+  "search": {
+    "provider": "",
+    "key": "",
+    "count": 8,
+    "timeoutMs": 15000
+  },
+  "herpics": {
+    "enabled": true,
+    "dir": "data/pics",
+    "logFile": "logs/pics.jsonl",
+    "maxBytes": 12582912,
+    "maxFiles": 500
+  },
+  "hervoice": {
+    "enabled": true,
+    "dir": "data/voice",
+    "voiceMatch": "Huihui",
+    "rate": 0,
+    "maxChars": 120,
+    "timeoutMs": 20000,
+    "keepFiles": 40,
+    "provider": "volc",
+    "appId": "<YOUR_VOLC_APPID>",
+    "accessToken": "<YOUR_VOLC_ACCESS_TOKEN>",
+    "apiKey": "",
+    "resourceId": "seed-tts-2.0",
+    "speaker": "zh_female_sajiaoxuemei_uranus_bigtts",
+    "fallback": true
+  },
+  "asr": {
+    "enabled": true,
+    "appId": "<YOUR_VOLC_APPID>",
+    "accessToken": "<YOUR_VOLC_ACCESS_TOKEN>",
+    "resourceId": "volc.seedasr.auc",
+    "timeoutMs": 20000,
+    "pollTimes": 8,
+    "maxChars": 200,
+    "inPrivate": true,
+    "inGroups": true
+  }
+}

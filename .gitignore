@@ -1,0 +1,9 @@
+node_modules/
+bot/data/
+bot/logs/
+*.log
+*.bak
+*.pid
+bot/config.json
+.DS_Store
+Thumbs.db

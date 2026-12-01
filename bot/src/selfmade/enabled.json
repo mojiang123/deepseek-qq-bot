@@ -1,0 +1,30 @@
+[
+  {
+    "name": "secToText",
+    "file": "secToText.js",
+    "use": "把秒数换算成几分几秒，比如 7400 → 2小时3分20秒",
+    "by": "人核（补了模板字符串反引号，逻辑未改）",
+    "enabledAt": "2026-12-01T07:00:00.000Z"
+  },
+  {
+    "name": "dedupeSortNames",
+    "file": "dedupeSortNames.js",
+    "use": "一串名字去重后按字数从短到长排（同字数按原顺序）",
+    "by": "人核（剪掉尾巴那句白话，逻辑未改）",
+    "enabledAt": "2026-12-01T07:03:23.218Z"
+  },
+  {
+    "name": "bumpTired",
+    "file": "bumpTired.js",
+    "use": "说一次“累”就记一次，按天计数，返回今天第几次",
+    "by": "人核（补齐截断的函数、模板串改拼接）",
+    "enabledAt": "2026-12-01T08:12:18.988Z"
+  },
+  {
+    "name": "touchSeen",
+    "file": "touchSeen.js",
+    "use": "记下“什么时候见过这个名字”，下次回来算隔了多少秒（第一次返回 -1）",
+    "by": "人核（补齐 import/FILE/load，逻辑未改）",
+    "enabledAt": "2026-12-01T08:18:54.669Z"
+  }
+]
